@@ -76,6 +76,10 @@ test("crypto prices keep up to four significant digits below one", () => {
   assert.equal(formatPrice(2.345, "usd", "en"), "$2.35");
   assert.equal(formatPrice(96410.2, "usd", "en"), "$96,410");
   assert.equal(formatPrice(0.00001234, "usdt", "en"), "0.00001234 USDT");
+  // just under the old 4-decimal cutoff (0.00005), which used to read "$0"
+  assert.equal(formatPrice(0.00004999, "usd", "en"), "$0.00004999");
+  // the KRW / Korean example from #15 (was "₩0")
+  assert.equal(formatPrice(0.000009876, "krw", "ko"), "₩0.000009876");
 });
 
 test("crypto parse and url", () => {
